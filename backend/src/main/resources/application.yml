@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: screenshot-to-code-backend
+
+  security:
+    user:
+      name: admin
+      password: admin123
+
+  datasource:
+    url: jdbc:h2:file:./data/screenshot2code;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-development-secret-change-me-please-1234567890}
+    expiration-ms: 86400000
+
+  vision:
+    provider: ${VISION_PROVIDER:MOCK}
+
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: ${OPENAI_MODEL:gpt-4o-mini}
+
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.6-flash}
+
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      model: ${ANTHROPIC_MODEL:claude-3-5-sonnet-latest}

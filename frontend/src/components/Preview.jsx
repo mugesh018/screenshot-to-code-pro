@@ -1,0 +1,1 @@
+export default function Preview({html,css,javascript}){const documentHtml=`<!doctype html><html><head><meta charset="UTF-8"><style>${css}</style></head><body>${html}<script>${javascript.replace(/<\/script>/gi,'<\\/script>')}</script></body></html>`;return <iframe title="Live preview" className="h-full w-full bg-white" sandbox="allow-scripts" srcDoc={documentHtml}/>}

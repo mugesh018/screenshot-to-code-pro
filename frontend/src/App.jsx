@@ -1,0 +1,2 @@
+import {useState} from 'react';import AuthPage from './pages/AuthPage';import Dashboard from './pages/Dashboard';
+export default function App(){const [user,setUser]=useState(()=>{try{return JSON.parse(localStorage.getItem('s2c_user'))}catch{return null}});function logout(){localStorage.removeItem('s2c_token');localStorage.removeItem('s2c_user');setUser(null)}return user?<Dashboard user={user} onLogout={logout}/>:<AuthPage onAuth={setUser}/>}

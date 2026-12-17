@@ -1,0 +1,22 @@
+# Java / Spring Boot / Maven
+target/
+*.class
+*.jar
+*.war
+data/
+*.mv.db
+*.trace.db
+ECHO is on.
+# Node / Frontend
+node_modules/
+dist/
+build/
+.env
+.env.local
+npm-debug.log*
+ECHO is on.
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
